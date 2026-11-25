@@ -72,12 +72,20 @@ function Toggle({ checked, onChange, label, hint }) {
   );
 }
 
-function Select({ label, value, onChange, options, placeholder = 'Select', disabled, full }) {
+/**
+ * `keepStored` keeps the record's saved value selected even when it is not one
+ * of `options`: locations are saved by name, so a place removed from the
+ * Locations directory must still show until someone picks a new one.
+ */
+function Select({ label, value, onChange, options, placeholder = 'Select', disabled, full, keepStored }) {
+  const storedLabel = keepStored ? String(value ?? '').trim() : '';
+  const showStored = storedLabel !== '' && !options.includes(value);
   return (
     <div className={`form-group${full ? ' full-width' : ''}`}>
       <label className="form-label">{label}</label>
       <select className="form-select" value={value ?? ''} onChange={(e) => onChange(e.target.value)} disabled={disabled}>
         <option value="">{placeholder}</option>
+        {showStored && <option value={value}>{storedLabel}</option>}
         {options.map((opt) => {
           const optValue = typeof opt === 'object' ? opt.value : opt;
           const optLabel = typeof opt === 'object' ? opt.label : opt;
@@ -318,10 +326,10 @@ export default function LandForm({ value, onChange, onError }) {
       <div className="form-column">
         <Card color="blue" icon="pin" title="1. Land address">
           <div className="form-grid">
-            <Select label="State" value={shown(stateObj, value.state)} onChange={(v) => setLocation('state', v)} options={names(states)} />
-            <Select label="District" value={shown(districtObj, value.district)} onChange={(v) => setLocation('district', v)} options={names(districtsOf(stateObj?.id))} disabled={!value.state} />
-            <Select label="Mandal" value={shown(mandalObj, value.mandal)} onChange={(v) => setLocation('mandal', v)} options={names(mandalsOf(districtObj?.id))} disabled={!value.district} />
-            <Select label="Village" value={shown(villageObj, value.village)} onChange={(v) => setLocation('village', v)} options={names(villagesOf(mandalObj?.id))} disabled={!value.mandal} />
+            <Select label="State" keepStored value={shown(stateObj, value.state)} onChange={(v) => setLocation('state', v)} options={names(states)} />
+            <Select label="District" keepStored value={shown(districtObj, value.district)} onChange={(v) => setLocation('district', v)} options={names(districtsOf(stateObj?.id))} disabled={!value.state} />
+            <Select label="Mandal" keepStored value={shown(mandalObj, value.mandal)} onChange={(v) => setLocation('mandal', v)} options={names(mandalsOf(districtObj?.id))} disabled={!value.district} />
+            <Select label="Village" keepStored value={shown(villageObj, value.village)} onChange={(v) => setLocation('village', v)} options={names(villagesOf(mandalObj?.id))} disabled={!value.mandal} />
             <Field label="Latitude" value={value.location_latitude} onChange={(v) => set('location_latitude', v)} placeholder="e.g. 17.385" />
             <Field label="Longitude" value={value.location_longitude} onChange={(v) => set('location_longitude', v)} placeholder="e.g. 78.486" />
             <div className="form-group full-width">
@@ -560,6 +568,7 @@ export default function LandForm({ value, onChange, onError }) {
               value={shown(ntStateObj, details.nearest_town_state)}
               onChange={setNearestTownState}
               options={names(states)}
+              keepStored
               full
             />
           </div>
@@ -573,16 +582,18 @@ export default function LandForm({ value, onChange, onError }) {
               <div className="form-grid">
                 <Select
                   label="District"
-                  value={details[districtKey]}
+                  value={shown(ntDistrictObjs[i], details[districtKey])}
                   onChange={(v) => onChange((prev) => ({ ...prev, landDetails: { ...prev.landDetails, [districtKey]: v, [`nearest_town_${n}`]: '' } }))}
                   options={names(ntDistricts)}
+                  keepStored
                   disabled={!details.nearest_town_state}
                 />
                 <Select
                   label="Town"
-                  value={details[`nearest_town_${n}`]}
+                  value={shown(findByName(townsOf(ntDistrictObjs[i]?.id), details[`nearest_town_${n}`]), details[`nearest_town_${n}`])}
                   onChange={(v) => set(`landDetails.nearest_town_${n}`, v)}
                   options={names(townsOf(ntDistrictObjs[i]?.id))}
+                  keepStored
                   disabled={!details[districtKey]}
                 />
                 <Field
