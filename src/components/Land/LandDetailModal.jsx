@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import landService from '../../services/landService';
 import mediaUrl, { IMAGE_NOT_FOUND_PLACEHOLDER } from '../../utils/mediaUrl';
-import { landToForm, landCode, formatLakhs } from '../../utils/landRecord';
+import { landToForm, landCode, formatLakhs, DOC_TYPES, MEDIA_CATEGORIES } from '../../utils/landRecord';
 import './LandDetailModal.css';
 
 const TABS = [
@@ -209,7 +209,7 @@ export default function LandDetailModal({ landId, onClose, onEdit }) {
                     ) : (
                       <img src={mediaUrl(item.url)} alt={item.category} onError={(e) => { e.currentTarget.src = IMAGE_NOT_FOUND_PLACEHOLDER; }} />
                     )}
-                    <span>{String(item.category || '').replace(/_/g, ' ')}</span>
+                    <span>{MEDIA_CATEGORIES.find((c) => c.key === item.category)?.label || String(item.category || '').replace(/_/g, ' ')}</span>
                   </a>
                 ))}
               </div>
@@ -221,7 +221,7 @@ export default function LandDetailModal({ landId, onClose, onEdit }) {
               <div className="ldm-doc-list">
                 {documents.map((doc, index) => (
                   <a key={`${doc.file_url}-${index}`} className="ldm-doc" href={mediaUrl(doc.file_url)} target="_blank" rel="noopener noreferrer">
-                    <span>{String(doc.doc_type || 'Document').replace('_', ' ')}</span>
+                    <span>{DOC_TYPES.find((t) => t.key === doc.doc_type)?.label || 'Document'}</span>
                     <span className="ldm-doc-open">Open ›</span>
                   </a>
                 ))}

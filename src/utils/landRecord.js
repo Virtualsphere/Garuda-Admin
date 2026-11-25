@@ -43,7 +43,15 @@ export const SALE_STATUS_OPTIONS = [
   { value: 'AGREEMENT Made', label: 'Agreement made' },
   { value: 'SOLD', label: 'Sold' },
 ];
-export const DOC_TYPES = ['PASSBOOK', 'AADHAR', 'TITLE_DEED'];
+// The buyer app lists every type except Passbook and Aadhaar, which stay internal.
+export const DOC_TYPES = [
+  { key: 'PASSBOOK', label: 'Passbook' },
+  { key: 'AADHAR', label: 'Aadhaar' },
+  { key: 'TITLE_DEED', label: 'Land Title Deed' },
+  { key: 'ROR_1B', label: 'Revenue Record (ROR 1B)' },
+  { key: 'SURVEY_SKETCH', label: 'Survey Sketch' },
+  { key: 'ENCUMBRANCE_CERTIFICATE', label: 'Encumbrance Certificate (EC)' },
+];
 export const MEDIA_CATEGORIES = [
   { key: 'farmer_photo', label: 'Farmer photo' },
   { key: 'land_soil', label: 'Land soil' },
@@ -57,7 +65,8 @@ export const MEDIA_CATEGORIES = [
   { key: 'electric_poles', label: 'Electric poles' },
   { key: 'others', label: 'Others' },
   { key: 'video', label: 'Full site video' },
-  { key: 'farmer_agreement', label: 'Farmer agreement' },
+  // Misspelled on purpose: the backend ENUM only accepts this spelling.
+  { key: 'farmer_aggrement', label: 'Farmer agreement' },
 ];
 
 export const TREE_FIELDS = [

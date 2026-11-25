@@ -396,10 +396,10 @@ export default function LandForm({ value, onChange, onError }) {
         </Card>
 
         <Card color="blue" icon="file" title="5. Documents">
-          {DOC_TYPES.map((docType) => (
+          {DOC_TYPES.map(({ key: docType, label }) => (
             <div key={docType} className="lf-doc-row">
               <div className="lf-doc-head">
-                <span className="form-label">{docType.replace('_', ' ')}</span>
+                <span className="form-label">{label}</span>
                 <label className={`lf-upload-btn${uploading ? ' disabled' : ''}`}>
                   Upload
                   <input type="file" accept="image/*,application/pdf" disabled={uploading} onChange={(e) => handleDocumentFile(docType, e)} />
@@ -638,7 +638,7 @@ export default function LandForm({ value, onChange, onError }) {
                   ) : (
                     <img src={mediaUrl(item.url)} alt={item.category} onError={(e) => { e.currentTarget.src = IMAGE_NOT_FOUND_PLACEHOLDER; }} />
                   )}
-                  <span className="lf-gallery-caption">{String(item.category || '').replace(/_/g, ' ')}</span>
+                  <span className="lf-gallery-caption">{MEDIA_CATEGORIES.find((c) => c.key === item.category)?.label || String(item.category || '').replace(/_/g, ' ')}</span>
                   <button
                     type="button"
                     className={`lf-gallery-public${item.public ? ' is-public' : ''}`}
