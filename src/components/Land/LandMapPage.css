@@ -6,8 +6,10 @@
   gap: 12px;
   height: 100%;
   min-height: 0;
+  min-width: 0;
   padding: 0 24px 16px;
   overflow: hidden;
+  box-sizing: border-box;
 }
 
 /* Header + legend */
@@ -79,13 +81,14 @@
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 340px;
+  grid-template-columns: minmax(0, 1fr) clamp(260px, 26vw, 340px);
   gap: 12px;
 }
 
 .lmp-map-card {
   position: relative;
-  min-height: 420px;
+  min-width: 0;
+  min-height: 300px;
   background: var(--bg-white);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg, 12px);
@@ -464,6 +467,7 @@
 /* ── Side panel ── */
 .lmp-panel {
   min-height: 0;
+  min-width: 0;
   overflow-y: auto;
   background: var(--bg-white);
   border: 1px solid var(--border);
@@ -615,7 +619,7 @@
 
 .lmp-stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
   gap: 8px;
 }
 
@@ -761,9 +765,94 @@
   background: var(--bg-white);
 }
 
-@media (max-width: 1100px) {
+/* ── Responsive ── */
+
+/* Short screens: let the page scroll instead of clipping the map. */
+@media (max-height: 640px) {
+  .land-map-page {
+    overflow-y: auto;
+  }
   .lmp-body {
-    grid-template-columns: 1fr;
-    grid-template-rows: minmax(420px, 1fr) auto;
+    flex: none;
+    height: max(360px, calc(100vh - 150px));
+  }
+}
+
+/* Narrow screens: stack the panel under the map and scroll the page. */
+@media (max-width: 1100px) {
+  .land-map-page {
+    overflow-y: auto;
+  }
+  .lmp-body {
+    flex: none;
+    height: auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lmp-map-card {
+    height: max(340px, 62vh);
+  }
+  .lmp-panel {
+    overflow: visible;
+  }
+  .lmp-panel-empty {
+    padding: 24px 16px 16px;
+  }
+}
+
+@media (max-width: 760px) {
+  .land-map-page {
+    padding: 0 12px 12px;
+  }
+  .lmp-header {
+    padding: 8px 10px;
+  }
+  .lmp-header-title {
+    font-size: 12px;
+  }
+  .lmp-legend {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    padding-bottom: 2px;
+  }
+  .lmp-legend-chip {
+    flex-shrink: 0;
+  }
+  /* Search on its own row, controls below it. */
+  .lmp-search {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    width: auto;
+  }
+  .lmp-controls {
+    top: 56px;
+    right: 10px;
+  }
+  .lmp-summary {
+    top: 56px;
+    left: 10px;
+  }
+  .lmp-hint {
+    display: none;
+  }
+  .lmp-footer {
+    left: 10px;
+    bottom: 10px;
+    max-width: calc(100% - 70px);
+    gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .lmp-summary {
+    top: 100px;
+  }
+  .lmp-segment button {
+    padding: 5px 8px;
+  }
+  .lmp-icon-btn {
+    width: 32px;
+    height: 32px;
   }
 }

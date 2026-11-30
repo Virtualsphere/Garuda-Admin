@@ -193,6 +193,16 @@ export default function LandMapPage() {
 
   useEffect(() => invalidateSize(220), [isFullscreen, invalidateSize]);
 
+  // The responsive layout resizes the map's box without a window resize
+  // (panel stacking, sidebar collapse); re-measure or tiles paint grey.
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!isReady || !el || typeof ResizeObserver === 'undefined') return undefined;
+    const observer = new ResizeObserver(() => mapRef.current?.invalidateSize());
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [isReady, containerRef, mapRef]);
+
   useEffect(() => {
     if (!isFullscreen) return undefined;
     const onKey = (e) => e.key === 'Escape' && setIsFullscreen(false);
