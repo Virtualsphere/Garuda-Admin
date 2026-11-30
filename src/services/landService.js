@@ -44,6 +44,30 @@ const landService = {
   },
 
   /**
+   * One node per land for the Land map: pipeline `stage`, acres/value and the
+   * best coordinate the backend could resolve (`coord_source` says which).
+   *
+   * Falls back to the older `/fieldwork/agent/land-nodes` when the server
+   * predates `/land/map-nodes` (404). That endpoint has coordinates and
+   * boundaries but no verification status and no trainee lands, so its nodes
+   * come back with `stage: 'unknown'`.
+   */
+  async getMapNodes(filters = {}) {
+    try {
+      const { data } = await apiClient.get('/land/map-nodes', { params: filters });
+      return data;
+    } catch (err) {
+      if (err?.response?.status !== 404) throw err;
+      const { data } = await apiClient.get('/fieldwork/agent/land-nodes', { params: filters });
+      const rows = data.result || data.data || [];
+      return {
+        fallback: true,
+        data: rows.map((row) => ({ ...row, stage: 'unknown', coord_source: 'land-location' })),
+      };
+    }
+  },
+
+  /**
    * Get lands pending final verification (physical verification already complete)
    */
   async getByVerificationStatus(status) {

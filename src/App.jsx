@@ -8,6 +8,7 @@ import DepartmentPage from './components/Department/DepartmentPage';
 import InboundSignals from './components/InboundSignals/InboundSignals';
 import LandPage from './components/Land/LandPage';
 import LandDataPage from './components/Land/LandDataPage';
+import LandMapPage from './components/Land/LandMapPage';
 import LandWorkAllotmentPage from './components/Land/LandWorkAllotmentPage';
 import LandCallsPage from './components/Land/LandCallsPage';
 import LandWalletPage from './components/Land/LandWalletPage';
@@ -32,6 +33,7 @@ const callCenterTopTabs = [
 
 const landTopTabs = [
   { key: 'land-data', label: 'Land data', icon: 'map' },
+  { key: 'land-map', label: 'Land map', icon: 'pin' },
   { key: 'work-allotment', label: 'Work allotment', icon: 'send' },
   { key: 'wallet', label: 'Wallet', icon: 'wallet' },
   { key: 'department', label: 'Department', icon: 'grid' },
@@ -404,10 +406,11 @@ export default function App() {
             <>
               {activeTab === 'wallet' && <LandWalletPage />}
               {activeTab === 'land-data' && <LandDataPage />}
+              {activeTab === 'land-map' && <LandMapPage />}
               {activeTab === 'work-allotment' && <LandWorkAllotmentPage />}
               {activeTab === 'department' && <LandPage />}
               {activeTab === 'calls' && <LandCallsPage />}
-              {activeTab !== 'wallet' && activeTab !== 'department' && activeTab !== 'land-data' && activeTab !== 'work-allotment' && activeTab !== 'calls' && (
+              {activeTab !== 'wallet' && activeTab !== 'department' && activeTab !== 'land-data' && activeTab !== 'land-map' && activeTab !== 'work-allotment' && activeTab !== 'calls' && (
                 <div style={{ padding: '24px', color: 'var(--text-muted)' }}>Page coming soon...</div>
               )}
             </>
