@@ -2,9 +2,12 @@ import { useEffect, useRef, useState, useCallback } from 'react';
 import L from 'leaflet';
 
 export const TILE_LAYERS = {
+  // Esri World Street Map. CARTO's basemaps were used before, but they now
+  // require an API key and serve "API KEY REQUIRED" watermark tiles without
+  // one. Esri's tile services (this and SATELLITE) still work keyless.
   STREET: {
-    url: 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
-    options: { maxZoom: 19, subdomains: 'abcd' },
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+    options: { maxZoom: 19 },
   },
   SATELLITE: {
     url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
